@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu CRM Aqui · Demonstração</title>
+<link rel="icon" href="logo-seu-crm-aqui-icone.png">
+<style>
+:root{--bg:#050505;--surface:#141414;--surface2:#1c1c1c;--text:#fff;--muted:#bdbdbd;--gold:#c9a84c;--gold2:#e6c877;--border:#333;--ok:#3ecf8e;--warn:#ffb020;--bad:#ff6b6b;--chatbg:#0d0d0d;--bubble:#222;--bubbleme:#3a2f14}
+[data-theme="light"]{--bg:#f7f3ea;--surface:#fff;--surface2:#f1ead9;--text:#171717;--muted:#5c5c5c;--gold:#9a7b24;--gold2:#c9a84c;--border:#ddd2b8;--chatbg:#efe9da;--bubble:#fff;--bubbleme:#f3e3b3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.top img{width:42px;height:42px;border-radius:10px}.brand b{font-size:18px}.brand span{display:block;color:var(--gold);font-size:12px;letter-spacing:2px}
+.badge{margin-left:auto;background:var(--gold);color:#000;font-weight:700;border-radius:999px;padding:6px 12px;font-size:12px}
+button{cursor:pointer;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:10px;padding:10px 14px;font-weight:700}
+button.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border:0}
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 67px)}
+nav{padding:16px;border-right:1px solid var(--border);background:var(--surface)}
+nav button{display:block;width:100%;text-align:left;margin:0 0 8px}nav button.active{background:var(--gold);color:#000}
+main{padding:22px;max-width:1180px;width:100%;margin:auto}section{display:none}section.active{display:block}
+h1{margin:0 0 6px;font-size:30px}h2{color:var(--gold)} .sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+.card .label{color:var(--muted);font-size:13px}.card .value{font-size:28px;font-weight:800;margin:8px 0}.gold{color:var(--gold)}
+.alert{display:flex;gap:12px;align-items:flex-start}.alert b{display:block}.alert span{color:var(--muted);font-size:14px}
+.lock{margin-left:auto;white-space:nowrap}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.col{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px}.col h3{margin:4px 0 12px;color:var(--gold);font-size:15px}
+.lead{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}.lead span{display:block;color:var(--muted);margin-top:3px}
+.chat{background:var(--chatbg);border:1px solid var(--border);border-radius:16px;padding:18px}
+.msg{max-width:75%;padding:12px 14px;border-radius:16px;margin:10px 0;background:var(--bubble);line-height:1.45}
+.msg.me{margin-left:auto;background:var(--bubbleme)}.msg small{display:block;color:var(--muted);margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--border)}th{color:var(--gold)}
+.bar{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal.open{display:flex}.modalbox{background:var(--surface);color:var(--text);border:1px solid var(--gold);border-radius:20px;max-width:520px;width:100%;padding:26px;text-align:center}
+.modalbox img{width:82px;height:82px;border-radius:18px}.modalbox ul{text-align:left;line-height:1.8;color:var(--muted)}
+.whats{display:block;background:#25d366;color:#062b16;text-decoration:none;font-weight:800;border-radius:12px;padding:14px;margin:16px 0}
+.foot{color:var(--muted);font-size:13px;text-align:center;padding:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--border);padding:10px}nav button{white-space:nowrap;width:auto}main{padding:16px}.msg{max-width:92%}.badge{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<img src="logo-seu-crm-aqui-icone.png" alt="Logo Seu CRM Aqui">
+<div class="brand"><b>Seu CRM Aqui</b><span>DEMONSTRAÇÃO</span></div>
+<span class="badge">🔒 Versão demonstrativa</span>
+<button id="themeBtn" type="button">☀️ Modo claro</button>
+<button class="primary locked" type="button">🔒 Quero acesso</button>
+</header>
+<div class="layout">
+<nav aria-label="Telas da demonstração">
+<button class="active" data-screen="home">🏠 Home</button>
+<button data-screen="dashboard">📊 Dashboard</button>
+<button data-screen="leads">🎯 Leads e funil</button>
+<button data-screen="chat">💬 Chat</button>
+<button data-screen="comissoes">💰 Comissões</button>
+<button data-screen="proposta">📄 Proposta</button>
+<button class="locked">🤖 Robô WhatsApp 🔒</button>
+<button class="locked">⚙️ Integrações 🔒</button>
+</nav>
+<main>
+<section id="home" class="active">
+<h1>Central de atendimento</h1><p class="sub">Demonstração com dados fictícios. Veja como o sistema organiza o dia do consultor.</p>
+<div class="grid">
+<div class="card"><div class="label">Leads em atendimento · demonstração</div><div class="value">48</div><span class="gold">Funil organizado por etapa</span></div>
+<div class="card"><div class="label">Follow-ups pendentes · demonstração</div><div class="value">12</div><span class="gold">Nenhum lead esquecido</span></div>
+<div class="card"><div class="label">Próximo relatório · demonstração</div><div class="value">21/12</div><span class="gold">Nota fiscal lembrada na véspera e no dia</span></div>
+</div>
+<h2>🔔 Alertas</h2>
+<div class="grid">
+<div class="card alert"><div>🧾</div><div><b>Nota fiscal para emitir</b><span>Relatório mensal de manhã · valor fictício de demonstração</span></div><button class="lock locked">Abrir 🔒</button></div>
+<div class="card alert"><div>🔁</div><div><b>Follow-up vencido</b><span>Lead Exemplo 1 parado há 3 dias · demonstração</span></div><button class="lock locked">Abrir chat 🔒</button></div>
+<div class="card alert"><div>↩️</div><div><b>Retorno de hoje</b><span>Lead Exemplo 2 pediu retorno · demonstração</span></div><button class="lock locked">Abrir lead 🔒</button></div>
+</div>
+</section>
+
+<section id="dashboard">
+<h1>Dashboard</h1><p class="sub">Visão rápida da operação, com números fictícios de demonstração.</p>
+<div class="grid">
+<div class="card"><div class="label">Em carteira · demonstração</div><div class="value">R$ 1.200.000</div><div class="bar"><i style="width:72%"></i></div></div>
+<div class="card"><div class="label">Fechamentos do mês · demonstração</div><div class="value">6</div><div class="bar"><i style="width:60%"></i></div></div>
+<div class="card"><div class="label">Conversas ativas · demonstração</div><div class="value">18</div><div class="bar"><i style="width:45%"></i></div></div>
+<div class="card"><div class="label">Leads parados há 3 dias ou mais</div><div class="value">9</div><button class="locked">Ver e agir 🔒</button></div>
+</div>
+</section>
+
+<section id="leads">
+<h1>Leads e funil</h1><p class="sub">Etapas de atendimento com leads fictícios de demonstração. Arrastar, editar e chamar ficam travados na demo.</p>
+<div class="funnel">
+<div class="col"><h3>Entrada</h3><div class="lead">Lead Exemplo 1<span>Imóvel · demonstração</span></div><div class="lead">Lead Exemplo 2<span>Automóvel · demonstração</span></div></div>
+<div class="col"><h3>Formulário</h3><div class="lead">Lead Exemplo 3<span>Primeiro contato imediato</span></div></div>
+<div class="col"><h3>Follow-up</h3><div class="lead">Lead Exemplo 4<span>Sem resposta há 2 dias</span></div><div class="lead">Lead Exemplo 5<span>Retorno programado</span></div></div>
+<div class="col"><h3>Qualificação</h3><div class="lead">Lead Exemplo 6<span>Objetivo entendido</span></div></div>
+<div class="col"><h3>Proposta</h3><div class="lead">Lead Exemplo 7<span>Proposta enviada · demonstração</span></div></div>
+<div class="col"><h3>Fechamento</h3><div class="lead">Cliente Exemplo 1<span>Assinatura digital</span></div></div>
+</div>
+<div class="row"><button class="primary locked">＋ Novo lead 🔒</button><button class="locked">Importar leads 🔒</button><button class="locked">Exportar 🔒</button></div>
+</section>
+
+<section id="chat">
+<h1>Chat do lead</h1><p class="sub">Conversa fictícia de demonstração. Enviar mensagem fica travado na demo.</p>
+<div class="chat">
+<div class="msg">Oi, quero entender como funciona o consórcio para investimento.<small>Lead Exemplo 1 · demonstração</small></div>
+<div class="msg me">Oi, aqui é o consultor. Dá para construir patrimônio com a carta contemplada, vendendo a carta ou comprando imóvel para aluguel. Qual objetivo combina mais com você?<small>Consultor · demonstração</small></div>
+<div class="msg">Quero pensar em imóvel para aluguel.<small>Lead Exemplo 1 · demonstração</small></div>
+<div class="row"><input value="Mensagem travada na demonstração" readonly aria-label="Mensagem travada"><button class="primary locked">Enviar 🔒</button><button class="locked">Modelos 🔒</button></div>
+</div>
+</section>
+
+<section id="comissoes">
+<h1>Comissões</h1><p class="sub">Valores redondos e fictícios de demonstração. Regra ilustrada: 3,5% por venda, incentivo na 4ª parcela do cliente.</p>
+<div class="grid">
+<div class="card"><div class="label">Próximo relatório · demonstração</div><div class="value">R$ 3.500</div><span class="gold">Nota fiscal lembrada no dia</span></div>
+<div class="card"><div class="label">Incentivo de 4ª parcela · demonstração</div><div class="value">R$ 500</div><span class="gold">Fecha os 3,5% da venda</span></div>
+<div class="card"><div class="label">Retida até faturar · demonstração</div><div class="value">R$ 10.000</div><span class="gold">Separada da previsão mensal</span></div>
+</div>
+<h2>Agenda de recebimentos · demonstração</h2>
+<table><tr><th>Cliente</th><th>Parcela</th><th>Tipo</th><th>Valor fictício</th></tr>
+<tr><td>Cliente Exemplo 1</td><td>1ª</td><td>Comissão</td><td>R$ 500</td></tr>
+<tr><td>Cliente Exemplo 1</td><td>4ª</td><td>Comissão + incentivo</td><td>R$ 1.000</td></tr>
+<tr><td>Cliente Exemplo 2</td><td>3ª</td><td>Comissão</td><td>R$ 750</td></tr></table>
+<div class="row"><button class="primary locked">Nova venda 🔒</button><button class="locked">Importar relatório 🔒</button></div>
+</section>
+
+<section id="proposta">
+<h1>Proposta e simulador</h1><p class="sub">Simulação limitada e fictícia de demonstração. Proposta completa fica travada.</p>
+<div class="card">
+<label>Crédito fictício: <b id="creditoLabel">R$ 300.000</b></label>
+<input id="credito" type="range" min="100000" max="1000000" step="50000" value="300000">
+<label>Prazo</label>
+<select id="prazo"><option>180</option><option selected>220</option><option>240</option></select>
+<p>Parcela ilustrativa de demonstração: <b class="gold" id="parcela">R$ 1.636</b></p>
+<p class="sub">Conta simplificada só para demonstração, sem taxa real de grupo.</p>
+<button class="primary locked">Gerar proposta completa 🔒</button>
+</div>
+</section>
+<p class="foot">Seu CRM Aqui · Demonstração com dados fictícios · Organize leads, follow-up e comissões em um só lugar</p>
+</main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modalbox">
+<img src="logo-seu-crm-aqui.png" alt="Logo Seu CRM Aqui">
+<h2 id="modalTitle">🔒 Recurso travado na demonstração</h2>
+<p>Na versão completa você libera:</p>
+<ul><li>Funil, chat e follow-up sem esquecer lead</li><li>Alertas de retorno e nota fiscal</li><li>Comissões programadas por venda</li><li>Propostas e robô de atendimento</li></ul>
+<a class="whats" href="https://wa.me/5541988201001?text=Oi%20Fernando%2C%20vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Seu%20CRM%20Aqui%20e%20quero%20saber%20como%20liberar%20meu%20acesso." target="_blank" rel="noopener">Pedir acesso pelo WhatsApp</a>
+<button id="closeModal" type="button">Continuar vendo a demo</button>
+</div>
+</div>
+<script>
+(function(){
+var root=document.documentElement;
+function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('seu-crm-aqui-demo-theme',t)}catch(e){}
+document.getElementById('themeBtn').textContent=t==='dark'?'☀️ Modo claro':'🌙 Modo escuro';}
+var saved='dark';try{saved=localStorage.getItem('seu-crm-aqui-demo-theme')||'dark'}catch(e){}
+setTheme(saved==='light'?'light':'dark');
+document.getElementById('themeBtn').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+var nav=document.querySelectorAll('nav button[data-screen]');
+nav.forEach(function(btn){btn.addEventListener('click',function(){
+nav.forEach(function(b){b.classList.remove('active')});btn.classList.add('active');
+document.querySelectorAll('main section').forEach(function(s){s.classList.remove('active')});
+document.getElementById(btn.getAttribute('data-screen')).classList.add('active');
+window.scrollTo(0,0);});});
+var modal=document.getElementById('modal');
+document.querySelectorAll('.locked').forEach(function(el){el.addEventListener('click',function(){modal.classList.add('open')})});
+document.getElementById('closeModal').addEventListener('click',function(){modal.classList.remove('open')});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+function money(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
+function calc(){var c=+document.getElementById('credito').value;var p=+document.getElementById('prazo').value;
+document.getElementById('creditoLabel').textContent=money(c);
+document.getElementById('parcela').textContent=money(c*1.20/p);}
+document.getElementById('credito').addEventListener('input',calc);
+document.getElementById('prazo').addEventListener('change',calc);calc();
+})();
+</script>
+</body>
+</html>
